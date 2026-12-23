@@ -43,8 +43,8 @@ The use of information received by Contactferry will adhere to the [Chrome Web S
 
 The files you save hold other people's names and phone numbers. Keep them safe, and follow the laws that apply to you.
 
-## Changes and questions
+## Changes
 
-Changes to this policy are published on this page with a new date. To ask a question, [open an issue](https://github.com/contactferry/contactferry/issues). Issues are public, so do not include anyone's name or number.
+Changes to this policy are published on this page with a new date. The [source code](https://github.com/contactferry/contactferry) is public, so anyone can check that Contactferry does what this page says.
 
 Contactferry is an independent project, not affiliated with WhatsApp or Meta.

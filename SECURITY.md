@@ -59,4 +59,4 @@ The audit fails if the built files contain network calls, `eval`, `new Function`
 
 ## Report a problem
 
-Open an issue with the steps to reproduce it. Do not attach exported files or screenshots that show real contacts.
+Open an issue with the steps to reproduce it. It will be read, but there may be no reply. Do not attach exported files or screenshots that show real contacts.

@@ -93,6 +93,14 @@ Nothing is read until you agree, the first time you open Contactferry. Contacts 
 
 Exported files contain other people's personal data. Store and share them with care.
 
+## Support
+
+Contactferry is a free project, made in spare time and offered as it is. There is no personal support.
+
+If something breaks, [open an issue](https://github.com/contactferry/contactferry/issues) with the steps to reproduce it. Reports are read and problems are fixed when there is time, but there may be no reply. Issues are public, so leave out names, numbers and exported files.
+
+You do not have to wait: the licence lets you change the code and share your own version.
+
 ## Develop
 
 | Command | Purpose |
