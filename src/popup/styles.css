@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './themes.css';
+
+@theme inline {
+  --font-sans: 'Plex Arabic', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', 'Nirmala UI', Tahoma, system-ui, sans-serif;
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-text: var(--text);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-on-accent: var(--on-accent);
+  --color-mark: var(--mark);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-hero-alt: var(--hero-alt);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --radius-theme: var(--corner);
+  --text-note: 0.8125rem;
+  --text-count: 1.625rem;
+}
+
+@layer base {
+  /* Follows Chrome's font size setting, within what the popup can hold. */
+  html {
+    font-size: clamp(16px, 1rem, 20px);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--quiet) 55%, transparent) transparent;
+  }
+  body {
+    width: 26.25rem;
+    margin-inline: auto;
+    @apply bg-surface leading-normal text-text antialiased;
+  }
+  /* The same page opened as a full tab. */
+  .full-tab body {
+    width: min(680px, 100%);
+  }
+  button,
+  select,
+  label:has(input) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  /* The list of a select opens on the page's colours, not on those behind the select. */
+  option {
+    background: var(--overlay);
+    color: var(--text);
+  }
+  input[type='checkbox'] {
+    @apply size-4 shrink-0 accent-accent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+}
+
+/* Chrome gives extension pages its own body font at 75% size, and it beats layered rules. */
+body {
+  font-size: 0.875rem;
+  font-family: 'Plex Arabic', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', 'Nirmala UI', Tahoma, system-ui, sans-serif;
+}
+
+@layer components {
+  .text-button {
+    @apply min-h-6 py-0.5 font-semibold text-mark underline decoration-1 underline-offset-4 hover:decoration-2 active:text-text;
+  }
+  .person-button {
+    @apply flex min-h-6 w-full items-center justify-between gap-2 text-start;
+  }
+  .person-button-icon {
+    @apply size-4 shrink-0 text-quiet;
+  }
+  tr:hover .person-button-icon,
+  .person-button:focus-visible .person-button-icon {
+    color: var(--mark);
+  }
+  .primary-button {
+    /* The clear border shows up in Windows high contrast mode. */
+    @apply rounded-theme border border-transparent bg-accent px-4 py-2 font-semibold text-on-accent enabled:active:bg-accent-pressed disabled:opacity-50;
+  }
+  .primary-button:enabled:hover:not(:active) {
+    background: color-mix(in srgb, var(--accent), var(--accent-pressed));
+  }
+  .header-button {
+    @apply grid h-8 min-w-8 place-items-center rounded-md px-1.5 opacity-85 enabled:hover:bg-current/10 enabled:hover:opacity-100 enabled:active:bg-current/20 disabled:opacity-50;
+  }
+  .flag {
+    /* The line keeps white flags visible on a white header. */
+    @apply h-3 w-4.5 shrink-0 rounded-xs outline outline-black/20;
+  }
+  .language-button {
+    @apply flex items-center gap-1.5;
+  }
+  .language-option {
+    @apply flex min-h-8 items-center gap-2 rounded-md px-2 text-start whitespace-nowrap hover:bg-field active:bg-line aria-[current]:bg-field aria-[current]:font-semibold;
+  }
+  .field {
+    @apply rounded-theme bg-field px-3 py-1.5 placeholder:text-quiet;
+  }
+  .segment {
+    @apply flex items-center justify-center rounded-[calc(var(--corner)-3px)] border border-transparent py-1 text-center active:bg-line has-checked:border-mark has-checked:bg-raised has-checked:font-semibold has-focus-visible:outline-2 has-focus-visible:outline-mark;
+  }
+  /* In a short list, such as under a long save message, a fixed top would cover every row. */
+  .filtered-list {
+    container-type: size;
+  }
+  @container (min-height: 12rem) {
+    .list-top {
+      @apply sticky top-0;
+    }
+    /* The margin keeps a row reached by keyboard clear of the search box. */
+    .person-button {
+      @apply scroll-mt-28;
+    }
+  }
+  .menu-item {
+    @apply rounded-md px-2.5 hover:bg-field active:bg-line;
+  }
+  /* Above the page: lighter in the night theme, shadowed in the others. */
+  .floating {
+    @apply bg-overlay text-text;
+    box-shadow: 0 0 0 1px var(--line), var(--float);
+  }
+  .tabs {
+    @apply flex shrink-0 gap-1 border-b border-line px-2 pt-1;
+  }
+  .tab {
+    @apply -mb-px border-b-2 border-transparent px-3 py-2 text-quiet hover:text-text active:bg-field aria-selected:border-mark aria-selected:font-semibold aria-selected:text-text;
+  }
+}
+
+/* Shown only while reading, so it is never mistaken for a result. */
+.loading-bar {
+  height: 3px;
+  overflow: hidden;
+  background: var(--line);
+}
+.loading-bar::before {
+  content: '';
+  display: block;
+  width: 30%;
+  height: 100%;
+  background: var(--mark);
+  animation: travel 1.3s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes travel {
+  from {
+    margin-inline-start: -30%;
+  }
+  to {
+    margin-inline-start: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar::before {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}

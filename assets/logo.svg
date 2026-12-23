@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Contactferry</title>
+  <path d="M48 9H17a9 9 0 0 0-9 9v28a9 9 0 0 0 9 9h31" fill="none" stroke="#0f7a5c" stroke-width="11" stroke-linecap="round"/>
+  <rect x="22" y="18" width="40" height="28" rx="7" fill="#ff6b4a"/>
+  <circle cx="42" cy="27" r="5" fill="#f4fbf8"/>
+  <path d="M32.500 41a9.500 8 0 0 1 19 0z" fill="#f4fbf8"/>
+</svg>

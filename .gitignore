@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+test-results/
+playwright-report/
+*.log
+.env*
+
+# Never commit exported contacts
+*.vcf
+*.csv
+*.xlsx
+*_Rescue_*.zip

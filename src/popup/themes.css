@@ -1,0 +1,250 @@
+/*
+ * One block of tokens per theme. Components use only these names, so a new
+ * theme needs a block here and an entry in themes.ts.
+ *
+ *   surface  page          text    main text      line   dividers
+ *   raised   save bar      quiet   second text    field  inputs, hover
+ *   accent   main button   mark    selected item  hero   behind the counts
+ *   overlay  menu, dialog
+ *
+ * DESIGN.md explains the roles and lists every value; a unit test compares them.
+ */
+
+/* What happened: a colour for the icon and a soft one behind the message. */
+[data-theme] {
+  --good: #3d6b0c;
+  --good-soft: #e7f2d2;
+  --warn: #7a4d00;
+  --warn-soft: #fdedc8;
+  --bad: #a3154f;
+  --bad-soft: #fbe3ea;
+  --float: 0 12px 28px rgb(0 0 0 / 22%);
+}
+
+[data-theme='cards'] {
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --overlay: #ffffff;
+  --text: #10201d;
+  --quiet: #50635f;
+  --line: #dbe5e2;
+  --field: #eef4f2;
+  --accent: #0b4f43;
+  --accent-pressed: #07382f;
+  --on-accent: #ffffff;
+  --mark: #0b4f43;
+  --hero: #dcf0ea;
+  --on-hero: #0b4f43;
+  --hero-alt: #b93a10;
+  --corner: 8px;
+}
+
+[data-theme='ticket'] {
+  --surface: #e6f5f0;
+  --raised: #e6f5f0;
+  --overlay: #e6f5f0;
+  --text: #0d2b24;
+  --quiet: #46625b;
+  --line: #bfdcd3;
+  --field: #ffffff;
+  --accent: #11614f;
+  --accent-pressed: #0b473a;
+  --on-accent: #ffffff;
+  --mark: #11614f;
+  --hero: #e6f5f0;
+  --on-hero: #11614f;
+  --hero-alt: #11614f;
+  --frame: #11614f;
+  --corner: 8px;
+}
+
+[data-theme='phonebook'] {
+  --surface: #fbf8f1;
+  --raised: #fbf8f1;
+  --overlay: #fbf8f1;
+  --text: #1b2440;
+  --quiet: #5b6072;
+  --line: #ddd5c4;
+  --field: #f1ebdd;
+  --accent: #b92b2b;
+  --accent-pressed: #921f1f;
+  --on-accent: #ffffff;
+  --mark: #b92b2b;
+  --hero: #f1ebdd;
+  --on-hero: #1b2440;
+  --hero-alt: #1b2440;
+  --frame: #1b2848;
+  --corner: 4px;
+}
+
+[data-theme='quiet'] {
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --overlay: #ffffff;
+  --text: #16181d;
+  --quiet: #5c626e;
+  --line: #e3e5e9;
+  --field: #f2f3f5;
+  --accent: #0b7350;
+  --accent-pressed: #08573c;
+  --on-accent: #ffffff;
+  --mark: #16181d;
+  --hero: #ffffff;
+  --on-hero: #16181d;
+  --hero-alt: #5c626e;
+  --corner: 6px;
+}
+
+[data-theme='bold'] {
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --overlay: #ffffff;
+  --text: #13231e;
+  --quiet: #51615c;
+  --line: #e0e8e5;
+  --field: #edf3f1;
+  --accent: #0e6e4f;
+  --accent-pressed: #0a523b;
+  --on-accent: #ffffff;
+  --mark: #0e6e4f;
+  --hero: #ffffff;
+  --on-hero: #0e6e4f;
+  --hero-alt: #b93a10;
+  --corner: 18px;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+  /* Each layer is one step lighter, because a shadow cannot be seen here. */
+  --surface: #10151d;
+  --raised: #181f2a;
+  --overlay: #202936;
+  --text: #f3ede4;
+  --quiet: #a3adbb;
+  --line: #364254;
+  --field: #2a3443;
+  --accent: #ff7f5c;
+  --accent-pressed: #e8633e;
+  --on-accent: #24100a;
+  --mark: #ff7f5c;
+  --hero: #10151d;
+  --on-hero: #f3ede4;
+  --hero-alt: #ffab93;
+  --good: #a5d66f;
+  --good-soft: #25341d;
+  --warn: #f0c566;
+  --warn-soft: #3a2f18;
+  --bad: #ff9dbb;
+  --bad-soft: #43212f;
+  --float: 0 0 transparent;
+  --corner: 6px;
+}
+
+/* The menu's samples: themes known by their frame or shapes show those instead. */
+.theme-swatch {
+  background: var(--frame, var(--hero));
+}
+.theme-swatch[data-theme='bold'] {
+  background: #ff6a4a;
+}
+
+/* The logo keeps its green, except on the two dark headers, where it takes the colour of the text. */
+.logo {
+  color: #0f7a5c;
+}
+[data-theme='ticket'] .logo,
+[data-theme='phonebook'] .logo {
+  color: inherit;
+}
+
+/* Ticket: a card on a green frame, torn off above the save bar. */
+[data-theme='ticket'] .page {
+  background: var(--frame);
+  padding: 0 12px 12px;
+}
+[data-theme='ticket'] .app-header {
+  margin-inline: -12px;
+  background: var(--frame);
+  color: #ffffff;
+}
+[data-theme='ticket'] .sheet {
+  overflow: hidden;
+  border-radius: 12px;
+}
+[data-theme='ticket'] .save-bar {
+  position: relative;
+  box-shadow: none;
+  border-top: 2px dashed var(--line);
+  border-radius: 0 0 12px 12px;
+}
+[data-theme='ticket'] .save-bar::before,
+[data-theme='ticket'] .save-bar::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--frame);
+}
+[data-theme='ticket'] .save-bar::before {
+  inset-inline-start: -10px;
+}
+[data-theme='ticket'] .save-bar::after {
+  inset-inline-end: -10px;
+}
+
+/* Phone book: paper pages inside a navy cover, bound at the starting edge. */
+[data-theme='phonebook'] .page {
+  background: var(--frame);
+  padding-block: 8px;
+  padding-inline-end: 8px;
+}
+[data-theme='phonebook'] .app-header {
+  margin-top: -8px;
+  color: #ffffff;
+}
+[data-theme='phonebook'] .sheet {
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+  box-shadow: inset 6px 0 6px -6px rgb(27 40 72 / 45%);
+}
+[data-theme='phonebook']:dir(rtl) .sheet {
+  box-shadow: inset -6px 0 6px -6px rgb(27 40 72 / 45%);
+}
+[data-theme='phonebook'] .hero {
+  margin: 12px 16px 4px;
+  border-radius: var(--corner);
+}
+
+/* Bold: large shapes in flat colour, with pills for every choice. */
+[data-theme='bold'] .hero {
+  padding: 14px 16px;
+  background:
+    radial-gradient(circle at 100% 110%, #f8c33c 0 56px, transparent 57px),
+    radial-gradient(circle at 18% 0, #0e6e4f 0 150px, transparent 151px),
+    #ff6a4a;
+}
+[data-theme='bold'] .hero-counts {
+  background: var(--hero);
+  border-radius: var(--corner);
+}
+[data-theme='bold'] .hero-note {
+  background: var(--hero);
+  border-radius: var(--corner);
+  margin-top: 8px;
+  padding-top: 10px;
+}
+[data-theme='bold'] .tabs {
+  border: 0;
+  padding-top: 10px;
+}
+[data-theme='bold'] .tab {
+  border: 0;
+  border-radius: 999px;
+  padding-block: 5px;
+}
+[data-theme='bold'] .tab[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
