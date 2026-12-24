@@ -7,7 +7,7 @@ The name and the short description come from [`public/_locales/ar/messages.json`
 ## Detailed description
 
 ```
-تحفظ Contactferry جهات اتصالك من واتساب ويب في ملف على جهازك، مع أرقام هواتفهم. تشاهد القائمة أولاً، ثم تختار ما تريد حفظه.
+تتيح لك Contactferry تصدير جهات اتصال واتساب ويب وأعضاء المجموعات، مع أرقام هواتفهم، إلى Excel أو جهات اتصال Google (CSV) أو هاتفك (vCard). تشاهد القائمة أولاً، ثم تختار ما تريد حفظه.
 
 احفظها من أجل
 • هاتفك: ملف يمكن استيراده في آيفون وأندرويد

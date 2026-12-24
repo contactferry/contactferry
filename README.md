@@ -135,7 +135,8 @@ Dependencies point one way: the popup and exporters use the domain, and the doma
 2. Add it to `LOCALES` and `LOCALE_NAMES` in `src/i18n/index.ts`, and to `RTL_LOCALES` if it is written right to left.
 3. Add its flag to `src/popup/components/Flag.tsx` and put it beside the languages of its script in `src/popup/languages.ts`.
 4. Add its words for tags to `BY_LANGUAGE` in `src/domain/tagKeywords.ts`.
-5. Run the tests. They check the placeholders and that every view fits the popup.
+5. Add its name and summary for the Chrome Web Store to `public/_locales`, and a description to `store/listings.md`.
+6. Run the tests. They check the placeholders and that every view fits the popup.
 
 The languages other than English and Arabic have not been reviewed by a native speaker yet. Corrections are welcome.
 

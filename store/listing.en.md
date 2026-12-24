@@ -7,7 +7,7 @@ The name and the short description come from [`public/_locales/en/messages.json`
 ## Detailed description
 
 ```
-Contactferry saves your WhatsApp Web contacts to a file on your computer, with their phone numbers. You see the list first, then choose what to save.
+Contactferry exports your WhatsApp Web contacts and group members, with their phone numbers, to Excel, Google Contacts (CSV) or your phone (vCard). You see the list first, then choose what to save.
 
 SAVE FOR
 • Your phone: a file that iPhone and Android can import
